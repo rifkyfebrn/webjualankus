@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <base href="/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ProDigiStore — marketplace aplikasi premium untuk semua perangkat.">
+  <title>ProDigiStore — Aplikasi Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="ProDigiStore, kembali ke beranda"><span class="brand-mark">P.</span>ProDigiStore</a>
+    <nav class="desktop-nav" aria-label="Navigasi utama">
+      <a href="/#pilihan">Aplikasi</a><a href="/#kategori">Kategori</a>
+    </nav>
+    <div class="header-actions">
+      <button class="menu-btn" id="menuToggle" aria-label="Buka menu" aria-expanded="false">Menu</button>
+      <a class="btn btn-dark desktop-login" href="status.html">Cek Status</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="app-page wrap" id="appPage" hidden>
+      <a class="app-back" href="/">← Semua aplikasi</a>
+      <div class="app-page-heading"><div class="app-page-logo" id="appPageLogo"></div><div><div class="section-label">PAKET TERSEDIA</div><h1 id="appPageTitle"></h1><p id="appPageDescription"></p></div></div>
+      <div class="product-grid" id="appProductGrid"></div>
+    </section>
+    <section class="product-detail wrap" id="productPage" hidden>
+      <a class="app-back" href="/#pilihan">← Semua produk</a>
+      <div class="product-detail-main"><div class="product-detail-logo" id="productDetailLogo"></div><div><div class="section-label" id="productDetailCategory"></div><h1 id="productDetailName"></h1><div class="product-detail-rating" id="productDetailRating"></div><p class="product-detail-description" id="productDetailDescription"></p><div class="product-detail-purchase"><strong id="productDetailPrice"></strong><span id="productDetailStock"></span><button class="btn btn-primary buy-btn" id="productDetailBuy" type="button">Pesan produk <span>→</span></button></div></div></div>
+      <section class="detail-panel"><div class="section-label">TENTANG PAKET</div><h2>Deskripsi produk</h2><p id="productLongDescription"></p><div class="platforms" id="productDetailPlatforms"></div></section>
+      <section class="detail-panel"><div class="section-label">ULASAN</div><h2>Review pelanggan <span class="dummy-review-label">contoh dummy</span></h2><p class="review-disclaimer">Review di bawah ini hanya contoh tampilan, bukan ulasan pembeli sungguhan.</p><div class="review-grid" id="productReviews"></div></section>
+    </section>
+    <section class="hero wrap">
+      <div class="eyebrow"><span></span> Marketplace aplikasi premium</div>
+      <h1>Aplikasi Premium,<br><em>Harga Paling Hemat.</em></h1>
+      <p>Pilih paket aplikasi sesuai kebutuhanmu. Cek harga dan stok terbaru, lalu belanja dengan garansi penuh selama durasi paket.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#pilihan">Jelajahi Aplikasi <span>↗</span></a></div>
+      <div class="trust-row"><span>✓ Pembayaran aman</span><span>✓ Aktivasi cepat</span><span>✓ Dukungan 24/7</span></div>
+    </section>
+
+    <section class="promo-wrap wrap" id="promo">
+      <article class="store-highlight">
+        <div class="highlight-copy"><span class="highlight-label">ORDER 24 JAM · OTOMATIS</span><h2>Pilih. Bayar. Langsung aktif.</h2><p>Bisa order kapan aja, 24 jam. Tanpa chat admin, tanpa nunggu—proses cepat dan otomatis setelah pembayaran berhasil. Garansi penuh selama durasi paket.</p></div>
+        <div class="process-steps" aria-label="Alur pemesanan">
+          <div class="process-step"><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><path d="M14 14h6v6h-6z"/></svg></span><b>Pilih paket</b><small>Tentukan aplikasi</small></div><i aria-hidden="true">→</i>
+          <div class="process-step"><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg></span><b>Selesaikan pembayaran</b><small>Bayar dengan aman</small></div><i aria-hidden="true">→</i>
+          <div class="process-step process-step-active"><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></span><b>Langsung aktif</b><small>Proses otomatis</small></div>
+        </div>
+      </article>
+      <div class="mini-showcase">
+        <div class="showcase-head"><b>Aplikasi Populer
+        </b><a href="#pilihan">Lihat semua →</a></div>
+        <div id="miniProducts"></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="kategori">
+      <div class="section-label">JELAJAHI</div>
+      <div class="section-head"><div><h2>Kategori Aplikasi</h2><p>Temukan aplikasi sesuai kebutuhan dan perangkatmu.</p></div></div>
+      <div class="categories" id="categories"></div>
+    </section>
+
+    <section class="products-only wrap" id="pilihan">
+      <div class="product-grid" id="featuredGrid"></div>
+    </section>
+
+  </main>
+
+  <footer><div class="wrap footer-inner"><a class="brand" href="#top"><span class="brand-mark">P.</span>ProDigiStore</a><p>Aplikasi premium, cara yang lebih sederhana.</p><span>© 2026 ProDigiStore</span></div></footer>
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="checkout-card" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button class="modal-close" data-close-modal aria-label="Tutup">×</button>
+      <div class="checkout-form-pane">
+        <div class="section-label">CHECKOUT</div>
+        <h2 id="checkoutTitle">Lengkapi pesanan</h2>
+        <p class="checkout-intro">Isi data aktif agar detail pembelian bisa dikirim dengan benar.</p>
+        <form id="checkoutForm">
+          <input type="hidden" id="productName" name="product">
+          <input type="hidden" id="productPrice" name="price">
+          <label>Produk<input id="productDisplay" type="text" disabled></label>
+          <div class="field-row"><label>Nama lengkap<input name="customer" required autocomplete="name" placeholder="Nama kamu"></label><label>WhatsApp<input name="whatsapp" required inputmode="tel" placeholder="08xxxxxxxxxx" pattern="[0-9+ -]{9,16}"></label></div>
+          <label>Email<input name="email" required type="email" autocomplete="email" placeholder="nama@email.com"></label>
+          <label>Catatan <span>(opsional)</span><textarea name="note" rows="3" placeholder="Catatan untuk pesanan"></textarea></label>
+          <button class="btn btn-primary checkout-submit" type="submit">Lanjut ke Pembayaran <span>→</span></button>
+        </form>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="products-data.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
