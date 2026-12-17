@@ -638,7 +638,7 @@ const products=[
     "cat": "AI & Chatbot",
     "rating": "4.7",
     "stock": 18,
-    "price": "Rp450.000",
+    "price": "Rp250.000",
     "platforms": [
       "Web",
       "Android",
