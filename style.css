@@ -164,3 +164,5 @@ footer{border-color:#20363b;background:rgba(8,15,19,.5)}.footer-inner,.footer-in
 #cartCheckoutSummary p{display:flex;justify-content:space-between;gap:16px;font-size:13px;margin:8px 0}#cartCheckoutSummary strong{white-space:nowrap}
 .order-items{display:grid;gap:10px;margin:10px 0}.order-item{display:flex;justify-content:space-between;gap:12px;font-size:13px}.order-item span{overflow-wrap:anywhere}.order-item strong{white-space:nowrap}
 @media(max-width:600px){.cart-trigger{font-size:11px;padding:9px}.cart-dialog{padding:20px}.header-actions{gap:6px}.cart-item-actions{font-size:13px}}
+
+.voucher-field{margin:14px 0}.voucher-field>label{display:block;margin:0 0 7px}.voucher-field>div{display:flex;gap:8px}.voucher-field input{margin:0;flex:1;min-width:0}.voucher-field button{border:1px solid #315653;background:#12312c;color:#aaffca;border-radius:10px;padding:0 17px;font:inherit;font-weight:700;cursor:pointer}.voucher-field button:disabled{opacity:.55}.voucher-field small{display:block;color:#79eeb0;margin-top:7px;min-height:1em}.order-voucher{color:#78efad}
