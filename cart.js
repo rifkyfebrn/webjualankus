@@ -17,8 +17,8 @@
   const voucherGid='1477180508';
   window.validateVoucher=async raw=>{
     const code=String(raw||'').trim().toUpperCase();
-    const match=code.match(/^([A-Z]+)(100|[1-9]?[0-9])$/);
-    if(!match||Number(match[2])<1)throw Error('Format kode harus kata dan persen, contohnya HEMAT35.');
+    const match=code==='NEWYEAR2027'?['NEWYEAR2027','NEWYEAR','27']:code.match(/^([A-Z]+)(100|[1-9]?[0-9])$/);
+    if(!match||Number(match[2])<1)throw Error('Voucher tidak ditemukan.');
     const url='https://docs.google.com/spreadsheets/d/1dyW3QKEym3DSIzpJR0ESSyY8IGfdHBktggS8aUJezkc/gviz/tq?tqx=out:json&gid='+voucherGid;
     const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw Error('Data voucher belum bisa dimuat.');
     const rawText=await response.text(), payload=JSON.parse(rawText.slice(rawText.indexOf('{'),rawText.lastIndexOf(')')));
