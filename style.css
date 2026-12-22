@@ -173,3 +173,17 @@ footer{border-color:#20363b;background:rgba(8,15,19,.5)}.footer-inner,.footer-in
 .voucher-field button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
 .voucher-field button:disabled{opacity:.62;cursor:wait}
 @media(max-width:480px){.voucher-field button{min-width:82px;padding-inline:12px}}
+
+.voucher-field>div{flex-direction:column;align-items:flex-start;gap:10px}
+.voucher-field button{width:auto;min-width:120px;min-height:42px;padding:0 22px;border:1px solid #b9ffa0;background:linear-gradient(115deg,#a8f35e,#32d2bd);color:#071b18!important;font-size:14px;font-weight:800;letter-spacing:.01em;box-shadow:0 6px 18px rgba(50,210,189,.22)}
+.voucher-field button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 9px 22px rgba(50,210,189,.3)}
+.voucher-field button:disabled{opacity:.6;cursor:wait}
+
+.year-end-promo{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:18px auto 0;padding:16px 22px;border:1px solid rgba(115,242,149,.52);border-radius:18px;background:radial-gradient(ellipse at 12% 0%,rgba(116,243,111,.15),transparent 54%),linear-gradient(110deg,#102522,#10212a);box-shadow:0 10px 34px rgba(24,214,151,.12);color:#eafff5;text-align:center;overflow:hidden}
+.year-end-promo::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(#a8f35e,#32d2bd)}
+.year-end-kicker{font-size:10px;font-weight:800;letter-spacing:.14em;color:#a8f35e}
+.year-end-promo>strong{font:800 22px/1 Manrope,sans-serif;color:#b7ff77;white-space:nowrap}
+.year-end-promo>span:not(.year-end-kicker){font-size:13px;color:#cce5df}
+.year-end-promo code{display:inline-block;margin-left:5px;padding:6px 10px;border:1px dashed #54dbb7;border-radius:8px;background:#0b191b;color:#77f5ca;font:800 13px/1.2 'DM Sans',sans-serif;letter-spacing:.04em}
+.year-end-promo small{color:#91b1b1;font-size:11px}
+@media(max-width:650px){.year-end-promo{gap:8px 12px;padding:14px 18px;margin-top:12px}.year-end-promo>strong{font-size:20px}.year-end-kicker{width:100%}.year-end-promo>span:not(.year-end-kicker){font-size:12px}.year-end-promo small{width:100%}}
