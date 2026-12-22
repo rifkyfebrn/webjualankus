@@ -5,7 +5,7 @@ const copy=(text,message)=>navigator.clipboard.writeText(text).then(()=>showToas
 const showToast=message=>{const el=document.querySelector('#toast');el.textContent=message;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)};
 const escape=window.escapeHTML;
 const renderMissing=message=>{root.innerHTML=`<div class="empty-state"><div class="section-label">PESANAN TIDAK DITEMUKAN</div><h1>${escape(message)}</h1><p>Periksa nomor invoice atau coba lagi sebentar.</p><a class="btn btn-primary" href="index.html#pilihan">Pilih Produk</a></div>`};
-const paymentLabels={pending:['Menunggu Pembayaran','Pembayaran belum terkonfirmasi. Pastikan nominal yang dibayar sesuai hingga kode unik.'],paid:['Pembayaran Berhasil','Pembayaran telah diterima dan pesanan sedang diproses.'],expired:['Pembayaran Kedaluwarsa','Batas pembayaran telah berakhir. Silakan buat pesanan baru.'],failed:['Pembayaran Gagal','Jika saldo terpotong, dana akan otomatis dikembalikan ke rekening pembayaran. Mohon tunggu minimal 7 × 24 jam pada hari kerja.']};
+const paymentLabels={pending:['Menunggu Pembayaran','Pembayaran belum terkonfirmasi. Pastikan nominal yang dibayar sesuai hingga kode unik.'],paid:['Pembayaran Berhasil','Pembayaran telah diterima dan pesanan sedang diproses.'],expired:['Pembayaran Kedaluwarsa','Batas pembayaran telah berakhir. Silakan buat pesanan baru.'],failed:['Pembayaran Gagal','Jika saldo terpotong, dana akan otomatis dikembalikan ke rekening pembayaran. Mohon tunggu estimasi 5×24 jam pada hari kerja.']};
 const renderOrder=order=>{
   if(!order){renderMissing('Invoice tidak tersedia');return}
   const created=new Date(order.created_at);
