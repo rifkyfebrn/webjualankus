@@ -43,12 +43,22 @@
   document.querySelector('#checkoutForm .checkout-submit').before(voucherField);
   let applied=null;
   window.currentVoucher=()=>applied;
+  const updateCheckoutSummary=()=>{
+    const summary=document.querySelector('#cartCheckoutSummary');
+    if(!summary)return;
+    const rows=lines(),subtotal=rows.reduce((n,x)=>n+x.price*x.quantity,0),voucher=applied;
+    const discount=voucher?Math.floor(subtotal*voucher.percent/100):0;
+    summary.innerHTML=rows.map(x=>`<p>${escape(x.product.name)} × ${x.quantity}<strong>${rupiah(x.price*x.quantity)}</strong></p>`).join('')+
+      `<p><b>Subtotal</b><strong>${rupiah(subtotal)}</strong></p>`+
+      (voucher?`<p><b>Voucher ${escape(voucher.code)} (−${voucher.percent}%)</b><strong>−${rupiah(discount)}</strong></p>`:'')+
+      `<p><b>Total setelah diskon</b><strong>${rupiah(subtotal-discount)}</strong></p>`;
+  };
   document.querySelector('#applyVoucher').onclick=async()=>{
     const input=document.querySelector('#voucherInput'), message=document.querySelector('#voucherMessage'),button=document.querySelector('#applyVoucher');
     button.disabled=true;message.textContent='Memeriksa voucher…';
-    try{applied=await window.validateVoucher(input.value);const subtotal=cartCheckout?lines().reduce((n,x)=>n+x.price*x.quantity,0):priceNumber(document.querySelector('#productPrice').value);const discount=Math.floor(subtotal*applied.percent/100);message.textContent='Voucher '+applied.code+' aktif · diskon '+applied.percent+'% ('+rupiah(discount)+'). Total '+rupiah(subtotal-discount)+'.';}catch(err){applied=null;message.textContent=err.message;}finally{button.disabled=false;}
+    try{applied=await window.validateVoucher(input.value);message.textContent='Voucher '+applied.code+' aktif.';updateCheckoutSummary();}catch(err){applied=null;message.textContent=err.message;updateCheckoutSummary();}finally{button.disabled=false;}
   };
-  document.querySelector('#voucherInput').addEventListener('input',()=>{applied=null;document.querySelector('#voucherMessage').textContent='';});
+  document.querySelector('#voucherInput').addEventListener('input',()=>{applied=null;document.querySelector('#voucherMessage').textContent='';updateCheckoutSummary();});
 
   const save = () => { try { localStorage.setItem(key, JSON.stringify(cart)); } catch {} };
   const lines = () => cart.map(x => {
@@ -97,10 +107,8 @@
     dialog.close(); openCheckout(rows[0].id); cartCheckout = true; checkoutQuote=JSON.stringify(rows.map(x=>[x.id,x.quantity,x.price,x.valid]));
     document.querySelector('#productDisplay').closest('label').hidden = true;
     document.querySelector('#cartCheckoutSummary')?.remove();
-    const summary = document.createElement('div'); summary.id = 'cartCheckoutSummary';
-    const sub=rows.reduce((n,x)=>n+x.price*x.quantity,0),promo=window.currentVoucher?.(),off=promo?Math.floor(sub*promo.percent/100):0;
-    summary.innerHTML = rows.map(x => `<p>${escape(x.product.name)} × ${x.quantity}<strong>${rupiah(x.price*x.quantity)}</strong></p>`).join('') + `<p><b>Subtotal</b><strong>${rupiah(sub)}</strong></p>` + (promo?`<p><b>Voucher ${escape(promo.code)} (−${promo.percent}%)</b><strong>−${rupiah(off)}</strong></p>`:'') + `<p><b>Total setelah diskon</b><strong>${rupiah(sub-off)}</strong></p>`;
-    document.querySelector('#checkoutForm').prepend(summary);
+    const summary=document.createElement('div');summary.id='cartCheckoutSummary';
+    document.querySelector('#checkoutForm').prepend(summary);updateCheckoutSummary();
   };
   document.querySelector('#checkoutForm').addEventListener('submit', async e => {
     if(!cartCheckout) return;
