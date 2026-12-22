@@ -39,7 +39,7 @@
     return {code,percent:Number(match[2]),expires:expiry};
   };
   const voucherField=document.createElement('div');voucherField.className='voucher-field';
-  voucherField.innerHTML='<label for="voucherInput">Kode voucher</label><div><input id="voucherInput" autocomplete="off" placeholder="Contoh HEMAT35"><button type="button" id="applyVoucher">Pakai</button></div><small id="voucherMessage" role="status"></small>';
+  voucherField.innerHTML='<label for="voucherInput">Kode voucher</label><div><input id="voucherInput" autocomplete="off" placeholder="Masukkan kode voucher"><button type="button" id="applyVoucher">Pakai</button></div><small id="voucherMessage" role="status"></small>';
   document.querySelector('#checkoutForm .checkout-submit').before(voucherField);
   let applied=null;
   window.currentVoucher=()=>applied;
