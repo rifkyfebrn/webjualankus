@@ -38,3 +38,5 @@ window.getOrderByInvoice = async invoice => {
 window.escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 }[character]));
+
+window.orderItemsHTML = order => Array.isArray(order.items) && order.items.length ? '<div class="order-items">' + order.items.map(item => '<div class="order-item"><span>' + window.escapeHTML(item.name) + ' × ' + window.escapeHTML(item.quantity) + '</span><strong>' + new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(item.unit_price)*Number(item.quantity)) + '</strong></div>').join('') + '</div>' : window.escapeHTML(order.product);
