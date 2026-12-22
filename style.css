@@ -187,3 +187,9 @@ footer{border-color:#20363b;background:rgba(8,15,19,.5)}.footer-inner,.footer-in
 .year-end-promo code{display:inline-block;margin-left:5px;padding:6px 10px;border:1px dashed #54dbb7;border-radius:8px;background:#0b191b;color:#77f5ca;font:800 13px/1.2 'DM Sans',sans-serif;letter-spacing:.04em}
 .year-end-promo small{color:#91b1b1;font-size:11px}
 @media(max-width:650px){.year-end-promo{gap:8px 12px;padding:14px 18px;margin-top:12px}.year-end-promo>strong{font-size:20px}.year-end-kicker{width:100%}.year-end-promo>span:not(.year-end-kicker){font-size:12px}.year-end-promo small{width:100%}}
+
+.voucher-field>div{display:flex;flex-direction:row;align-items:stretch;gap:8px;width:100%}
+.voucher-field input{flex:4 1 0;width:80%;min-width:0;margin:0}
+.voucher-field button{flex:1 1 0;width:20%;min-width:0;min-height:46px;padding:0 10px;border:1px solid #b9ffa0;border-radius:11px;background:linear-gradient(115deg,#a8f35e,#32d2bd);color:#071b18!important;font-size:14px;font-weight:800;letter-spacing:.01em;box-shadow:0 6px 18px rgba(50,210,189,.22)}
+.voucher-field button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 9px 22px rgba(50,210,189,.3)}
+@media(max-width:480px){.voucher-field>div{gap:7px}.voucher-field input{flex:4 1 0}.voucher-field button{flex:1 1 0;min-width:68px;padding-inline:7px;font-size:12px}}
