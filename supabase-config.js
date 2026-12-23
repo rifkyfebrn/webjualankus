@@ -9,7 +9,7 @@ const supabaseHeaders = {
 };
 
 window.insertOrder = async order => {
-  const response = await fetch(`${window.SUPABASE_URL}/rest/v1/orders`, {
+  const response = await fetch(`${window.SUPABASE_URL}/rest/v1/orders_duplicate`, {
     method: 'POST',
     headers: { ...supabaseHeaders, Prefer: 'return=minimal' },
     body: JSON.stringify(order)
