@@ -58,7 +58,7 @@
   document.querySelector('#applyVoucher').onclick=async()=>{
     const input=document.querySelector('#voucherInput'), message=document.querySelector('#voucherMessage'),button=document.querySelector('#applyVoucher');
     button.disabled=true;message.textContent='Memeriksa voucher…';
-    try{const subtotal=lines().reduce((n,x)=>n+x.price*x.quantity,0);applied=await window.validateVoucher(input.value,subtotal);message.textContent='Voucher '+applied.code+' aktif.';updateCheckoutSummary();}catch(err){applied=null;message.textContent=err.message;updateCheckoutSummary();}finally{button.disabled=false;}
+    try{const subtotal=cartCheckout?lines().reduce((n,x)=>n+x.price*x.quantity,0):Number(new FormData(document.querySelector('#checkoutForm')).get('price'))||0;applied=await window.validateVoucher(input.value,subtotal);message.textContent='Voucher '+applied.code+' aktif.';updateCheckoutSummary();}catch(err){applied=null;message.textContent=err.message;updateCheckoutSummary();}finally{button.disabled=false;}
   };
   document.querySelector('#voucherInput').addEventListener('input',()=>{applied=null;document.querySelector('#voucherMessage').textContent='';updateCheckoutSummary();});
 
