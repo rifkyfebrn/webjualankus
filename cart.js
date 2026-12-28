@@ -15,7 +15,7 @@
   document.querySelector('.header-actions').prepend(trigger);
 
   const voucherGid='1477180508';
-  window.validateVoucher=async raw=>{
+  window.validateVoucher=async (raw, subtotal=0)=>{
     const code=String(raw||'').trim().toUpperCase();
     const match=code==='NEWYEAR2027'?['NEWYEAR2027','NEWYEAR','27']:code.match(/^([A-Z]+)(100|[1-9]?[0-9])$/);
     if(!match||Number(match[2])<1)throw Error('Format kode harus kata dan persen, contohnya HEMAT35.');
@@ -24,7 +24,7 @@
     const rawText=await response.text(), payload=JSON.parse(rawText.slice(rawText.indexOf('{'),rawText.lastIndexOf(')')));
     if(payload.status!=='ok')throw Error('Data voucher belum valid.');
     const headers=payload.table.cols.map(c=>String(c.label||'').trim().toLowerCase());
-    const ci=headers.indexOf('kode'), di=headers.findIndex(h=>h.includes('tanggal')&&h.includes('expired'));
+    const ci=headers.indexOf('kode'), di=headers.findIndex(h=>h.includes('tanggal')&&h.includes('expired')), mi=headers.findIndex(h=>h.includes('minimal')&&h.includes('order'));
     if(ci<0||di<0)throw Error('Kolom Voucher harus berisi Kode dan Tanggal Expired.');
     let entry=null;
     for(const row of payload.table.rows){const c=row.c||[], val=String(c[ci]?.v||'').trim().toUpperCase();if(val===code&&c[di]?.v){entry=c;break;}}
@@ -36,7 +36,9 @@
     const jakartaToday=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
     const expiry=y+'-'+String(m).padStart(2,'0')+'-'+String(day).padStart(2,'0');
     if(expiry<jakartaToday)throw Error('Voucher sudah kedaluwarsa.');
-    return {code,percent:Number(match[2]),expires:expiry};
+    const minimum=mi>=0?Number(String(entry[mi]?.v??entry[mi]?.f??'').replace(/[^0-9]/g,''))||0:0;
+    if(Number(subtotal)<minimum)throw Error(`Minimal belanja voucher ini ${rupiah(minimum)}.`);
+    return {code,percent:Number(match[2]),expires:expiry,minimum};
   };
   const voucherField=document.createElement('div');voucherField.className='voucher-field';
   voucherField.innerHTML='<label for="voucherInput">Kode voucher</label><div><input id="voucherInput" autocomplete="off" placeholder="Masukkan kode voucher"><button type="button" id="applyVoucher">Pakai</button></div><small id="voucherMessage" role="status"></small>';
@@ -56,7 +58,7 @@
   document.querySelector('#applyVoucher').onclick=async()=>{
     const input=document.querySelector('#voucherInput'), message=document.querySelector('#voucherMessage'),button=document.querySelector('#applyVoucher');
     button.disabled=true;message.textContent='Memeriksa voucher…';
-    try{applied=await window.validateVoucher(input.value);message.textContent='Voucher '+applied.code+' aktif.';updateCheckoutSummary();}catch(err){applied=null;message.textContent=err.message;updateCheckoutSummary();}finally{button.disabled=false;}
+    try{const subtotal=lines().reduce((n,x)=>n+x.price*x.quantity,0);applied=await window.validateVoucher(input.value,subtotal);message.textContent='Voucher '+applied.code+' aktif.';updateCheckoutSummary();}catch(err){applied=null;message.textContent=err.message;updateCheckoutSummary();}finally{button.disabled=false;}
   };
   document.querySelector('#voucherInput').addEventListener('input',()=>{applied=null;document.querySelector('#voucherMessage').textContent='';updateCheckoutSummary();});
 
@@ -122,7 +124,7 @@
       if(!rows.length || rows.some(x=>!x.valid)) throw Error('Stok keranjang berubah. Buka keranjang untuk menyesuaikan jumlah.');
       if(before!==JSON.stringify(rows.map(x=>[x.id,x.quantity,x.price,x.valid]))) throw Error('Harga produk berubah. Buka keranjang dan tinjau subtotal terbaru sebelum checkout.');
       const data=new FormData(form), items=rows.map(x=>({id:x.id,name:x.product.name,quantity:x.quantity,unit_price:x.price}));
-      const subtotal=rows.reduce((n,x)=>n+x.price*x.quantity,0);let promo=window.currentVoucher();const input=document.querySelector('#voucherInput').value.trim();if(input){promo=await window.validateVoucher(input);if(!window.currentVoucher()||window.currentVoucher().code!==promo.code)throw Error('Tekan Pakai untuk menerapkan voucher terlebih dahulu.');}const discount=promo?Math.floor(subtotal*promo.percent/100):0;const total=subtotal-discount;if(!Number.isSafeInteger(total)||total<=0) throw Error('Subtotal tidak valid.');
+      const subtotal=rows.reduce((n,x)=>n+x.price*x.quantity,0);let promo=window.currentVoucher();const input=document.querySelector('#voucherInput').value.trim();if(input){promo=await window.validateVoucher(input,subtotal);if(!window.currentVoucher()||window.currentVoucher().code!==promo.code)throw Error('Tekan Pakai untuk menerapkan voucher terlebih dahulu.');}const discount=promo?Math.floor(subtotal*promo.percent/100):0;const total=subtotal-discount;if(!Number.isSafeInteger(total)||total<=0) throw Error('Subtotal tidak valid.');
       const invoice=`PDS-${crypto.randomUUID().replaceAll('-','').toUpperCase()}`;if(promo&&items.length)Object.assign(items[0],{voucher_code:promo.code,discount_percent:promo.percent,discount_amount:discount});
       await window.insertOrder({invoice,product:`Keranjang · ${items.reduce((n,x)=>n+x.quantity,0)} item (${items.length} produk)${promo?' · '+promo.code+' (-'+promo.percent+'%)':''}`,items,base_price:total,unique_code:Math.floor(Math.random()*999)+1,customer:String(data.get('customer')).trim(),whatsapp:String(data.get('whatsapp')).trim(),email:String(data.get('email')).trim(),note:String(data.get('note')).trim(),status:'pending'});
       cart=[]; save(); location.href=`payment.html?invoice=${encodeURIComponent(invoice)}`;
